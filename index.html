@@ -1,1 +1,193 @@
-<!-- HTML Skeleton -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Roadmap Builder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-rocket-takeoff-fill text-info me-2"></i>
+                Career Roadmap Builder
+            </a>
+            <button class="btn btn-outline-danger btn-sm" id="resetBtn" title="Reset all progress">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+            </button>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <!-- Career Selection -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-10">
+                <div class="glass-card fade-in">
+                    <div class="card-body p-4">
+                        <h5 class="card-title text-center mb-4">
+                            <i class="bi bi-compass-fill text-warning me-2"></i>Choose Your Career Path
+                        </h5>
+                        <div class="row g-3" id="careerGrid">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Overview (shown when a path is selected) -->
+        <div id="roadmapSection" class="d-none">
+            <!-- Progress Header -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card stat-card fade-in" style="animation-delay:0.1s">
+                        <div class="card-body text-center">
+                            <div class="stat-icon bg-success-glow">
+                                <i class="bi bi-check2-all"></i>
+                            </div>
+                            <h2 class="stat-number" id="completedCount">0</h2>
+                            <p class="stat-label">Milestones Completed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card stat-card fade-in" style="animation-delay:0.15s">
+                        <div class="card-body text-center">
+                            <div class="stat-icon bg-primary-glow">
+                                <i class="bi bi-flag"></i>
+                            </div>
+                            <h2 class="stat-number" id="totalCount">0</h2>
+                            <p class="stat-label">Total Milestones</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="glass-card stat-card fade-in" style="animation-delay:0.2s">
+                        <div class="card-body text-center">
+                            <div class="stat-icon bg-warning-glow">
+                                <i class="bi bi-trophy"></i>
+                            </div>
+                            <h2 class="stat-number" id="completionPct">0%</h2>
+                            <p class="stat-label">Completion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Master Progress Bar -->
+            <div class="glass-card mb-4 fade-in" style="animation-delay:0.25s">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="mb-0"><i class="bi bi-bar-chart-steps text-info me-2"></i>Overall Progress</h6>
+                        <span class="badge bg-info" id="progressLabel">0%</span>
+                    </div>
+                    <div class="progress master-progress">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" id="masterProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roadmap Timeline -->
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="glass-card fade-in" style="animation-delay:0.3s">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-signpost-split-fill text-primary me-2"></i>
+                                    <span id="roadmapTitle">Roadmap</span>
+                                </h5>
+                                <span class="badge bg-primary" id="pathBadge"></span>
+                            </div>
+                            <div id="roadmapTimeline" class="roadmap-timeline">
+                                <!-- Milestones rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Custom Milestone -->
+                <div class="col-lg-4">
+                    <div class="glass-card sticky-card fade-in" style="animation-delay:0.35s">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">
+                                <i class="bi bi-plus-circle-fill text-success me-2"></i>Add Custom Milestone
+                            </h5>
+                            <form id="milestoneForm">
+                                <div class="mb-3">
+                                    <input type="text" class="form-control glass-input" id="milestoneName" placeholder="Milestone title..." required>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea class="form-control glass-input" id="milestoneDesc" rows="2" placeholder="Description (optional)"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <select class="form-select glass-input" id="milestonePhase" required>
+                                        <option value="">Select Phase</option>
+                                        <!-- Filled dynamically -->
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100 btn-glow-green">
+                                    <i class="bi bi-plus-lg me-2"></i>Add Milestone
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Quick Tips -->
+                    <div class="glass-card mt-4 fade-in" style="animation-delay:0.4s">
+                        <div class="card-body">
+                            <h6 class="card-title mb-3">
+                                <i class="bi bi-lightbulb-fill text-warning me-2"></i>Tips
+                            </h6>
+                            <div class="tip-item">
+                                <i class="bi bi-check-circle text-success me-2"></i>
+                                Click milestones to toggle completion
+                            </div>
+                            <div class="tip-item">
+                                <i class="bi bi-plus-circle text-info me-2"></i>
+                                Add custom milestones for personal goals
+                            </div>
+                            <div class="tip-item">
+                                <i class="bi bi-arrow-repeat text-warning me-2"></i>
+                                Switch paths anytime — progress is saved
+                            </div>
+                            <div class="tip-item">
+                                <i class="bi bi-trash text-danger me-2"></i>
+                                Remove custom milestones with the × button
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="toast" class="toast align-items-center text-white border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body" id="toastBody"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
