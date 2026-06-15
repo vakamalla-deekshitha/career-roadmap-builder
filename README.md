@@ -1,3 +1,3 @@
 # career-roadmap-builder
 
-Initial repository setup.
+Complete project details.
